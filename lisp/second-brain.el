@@ -107,7 +107,7 @@ These are links whose destination ID does not exist as a node."
 
   (setopt org-roam-dailies-capture-templates
           '(("d" "daily" plain
-             "* Вопросы для самопроверки\n- Что я сделал?\n- Где застревал и почему?\n- Что из этого можно системно устранить?\n- Что хочу улучшить в следующем подходе?\n\n- %?\n\n* С чем приходили коллеги\n- \n\n* Что интересного я узнал\n- "
+             "%?\n\n* BIO\n- \n"
              :target (file+head "%<%Y%m%d%H%M%S>-дневник.org" "#+title: Дневник - %<%Y-%m-%d>")
              :unnarrowed t)))
 
