@@ -34,7 +34,7 @@
  ("modus-themes" . "8059d6b1d9ff4a16068710eb5a581b1bdfde6dfc")
  ("nongnu-elpa" . "7b862357d8739c182349f589767d99cb0eeb3784")
  ("orderless" . "4ca773f20884ce49d142bd9f45da067edb415473")
- ("org" . "7ffeede15c5dbe3dbfe232072309244f6223b314")
+ ("org" . "e24d7f830679bdedc4f00757753f02ae6aca87be")
  ("org-roam" . "903bd4ec56d29247990d005ed9052c201e18b812")
  ("org-roam-ui" . "2894dcbf56d2eca8d3cae2b1ae183f51724b5db6")
  ("pdf-tools" . "365f88238f46f9b1425685562105881800f10386")
