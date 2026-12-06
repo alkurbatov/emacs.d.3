@@ -38,16 +38,23 @@
   ;; Use margin instead of fringe for consistent look and fill in GUI and TUI.
   (diff-hl-margin-mode)
 
-  (modus-themes-with-colors
-   (set-face-attribute 'diff-hl-margin-insert nil
-                       :foreground green-cooler
-                       :background bg-dim)
-   (set-face-attribute 'diff-hl-margin-change nil
-                       :foreground yellow-cooler
-                       :background bg-dim)
-   (set-face-attribute 'diff-hl-margin-delete nil
-                       :foreground red-cooler
-                       :background bg-dim))
+  (defun my/diff-hl-set-margin-faces (&rest _)
+    "Set colors of diff indicators from the current Modus theme palette."
+    (modus-themes-with-colors
+     (set-face-attribute 'diff-hl-margin-insert nil
+                         :foreground green-cooler
+                         :background bg-dim)
+     (set-face-attribute 'diff-hl-margin-change nil
+                         :foreground yellow-cooler
+                         :background bg-dim)
+     (set-face-attribute 'diff-hl-margin-delete nil
+                         :foreground red-cooler
+                         :background bg-dim)))
+
+  (my/diff-hl-set-margin-faces)
+
+  ;; Recalculate colors when the theme is switched.
+  (add-hook 'enable-theme-functions #'my/diff-hl-set-margin-faces)
 
   :hook
   (after-init . global-diff-hl-mode))

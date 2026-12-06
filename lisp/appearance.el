@@ -16,9 +16,24 @@
 
   ;; Render spacing-sensitive elements, such as Org tables and code blocks,
   ;; in a monospaced font.
-  (setopt modus-themes-mixed-fonts t)
+  (setopt modus-themes-mixed-fonts t))
 
-  (modus-themes-load-theme 'modus-operandi))
+;; 📦 AUTO-DARK
+;; Switch between light and dark themes following the OS appearance.
+(use-package auto-dark
+  :straight t
+
+  :config
+  (setopt auto-dark-themes '((modus-vivendi) (modus-operandi)))
+
+  ;; Terminal Emacs on macOS has no native AppleScript bridge and gets no
+  ;; appearance change notifications: shell out to osascript and poll.
+  (when (and (eq system-type 'darwin)
+             (not (display-graphic-p)))
+    (setopt auto-dark-allow-osascript t)
+    (auto-dark-start-timer))
+
+  (auto-dark-mode))
 
 ;; 📦 DISPLAY-LINE-NUMBERS-MODE
 ;; Show line numbers.
@@ -112,14 +127,21 @@
   :config
   (setopt hl-todo-highlight-punctuation ":")
 
-  (modus-themes-with-colors
-   (setopt hl-todo-keyword-faces
-           `(("TODO"       . ,yellow-warmer)
-             ("XXX"        . ,yellow-warmer)
-             ("CRUTCH"     . ,yellow-warmer)
-             ("FIXME"      . ,red-warmer)
-             ("NB"         . ,cyan-warmer)
-             ("NOTE"       . ,cyan-warmer))))
+  (defun my/hl-todo-set-keyword-faces (&rest _)
+    "Set colors of highlighted keywords from the current Modus theme palette."
+    (modus-themes-with-colors
+     (setopt hl-todo-keyword-faces
+             `(("TODO"       . ,yellow-warmer)
+               ("XXX"        . ,yellow-warmer)
+               ("CRUTCH"     . ,yellow-warmer)
+               ("FIXME"      . ,red-warmer)
+               ("NB"         . ,cyan-warmer)
+               ("NOTE"       . ,cyan-warmer)))))
+
+  (my/hl-todo-set-keyword-faces)
+
+  ;; Recalculate colors when the theme is switched.
+  (add-hook 'enable-theme-functions #'my/hl-todo-set-keyword-faces)
 
   :hook
   (after-init . global-hl-todo-mode))

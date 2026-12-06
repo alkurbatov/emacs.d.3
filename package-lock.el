@@ -1,4 +1,5 @@
 (("apheleia" . "0d64f2c99d886bf7aa1a64a2aa73d52bb8e8f912")
+ ("auto-dark-emacs" . "6d1e8d2fc493dccbf05c9191611805c7e7881c70")
  ("compat" . "ac70b4d347fe22bcd0228c763bf804673086a621")
  ("cond-let" . "8bf87d45e169ebc091103b2aae325aece3aa804d")
  ("consult" . "540ad1e59ef80b1c8dd712cbbaae8957533ad02c")
