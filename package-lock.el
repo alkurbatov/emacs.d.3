@@ -8,8 +8,6 @@
  ("diff-hl" . "768b8f16943a85e096930ac0b5982ef681fcef30")
  ("drag-stuff.el" . "6d06d846cd37c052d79acd0f372c13006aa7e7c8")
  ("el-get" . "5c1e9c10860f35a1ee6e56b8d19505913b1c2ff2")
- ("elfeed" . "d76d43699a1348077bada2c4a313f256f8b377c3")
- ("elfeed-org" . "34c0b4d758942822e01a5dbe66b236e49a960583")
  ("emacs-emojify" . "1b726412f19896abf5e4857d4c32220e33400b55")
  ("emacs-libvterm" . "6d715a93fa0e5182bc137d4db09f376e06938aa5")
  ("emacs-web-server" . "f3bf2c85149a316f6f806198ba1f560a04031b87")

@@ -51,10 +51,6 @@
 This is path to a file, not to a directory."
   :type 'string)
 
-(defcustom my/with-rss nil
-  "Enable RSS reader."
-  :type 'boolean)
-
 (defcustom my/elfeed-db-directory (concat user-emacs-directory "elfeed")
   "Path to the folder containing Elfeed RSS database."
   :type 'directory)
